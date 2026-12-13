@@ -118,6 +118,17 @@ body{padding-bottom:104px}
 .nav svg{width:24px;height:24px}.nav .badge{top:-2px;right:calc(50% - 24px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nav{background:rgba(30,28,25,.9)}}
 .wempty{color:var(--muted);margin:20px 0}
+
+.bs{flex-wrap:nowrap;gap:10px;min-height:170px;padding:16px 14px 18px 18px;background:radial-gradient(circle at 78% 45%,#3b2a0d 0%,#0d0a05 58%,#000 100%)}
+.bt-x{flex:1;min-width:0}
+.bs h1,.bs h3{font:500 clamp(22px,6vw,38px)/1.1 var(--serif);color:#D9B35C;margin:0 0 6px;max-width:none}
+.bs .sub{font:italic 400 13px/1.35 var(--serif);color:#CFC8B8;margin:0 0 8px}
+.bs .brs{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#A39C8E;margin:0 0 12px}
+.bt{display:inline-block;border:1px solid #D9B35C;color:#D9B35C;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;text-decoration:none}
+.bi{flex:none;align-items:center}
+.bi img{width:58px;height:96px;object-fit:cover;border-radius:10px;margin-left:-18px;border:1px solid #D9B35C;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.bi img:nth-child(2){height:116px;z-index:1}
+@media(min-width:700px){.bs{min-height:260px;padding:30px 40px}.bs .sub{font-size:18px}.bs .brs{font-size:12px}.bt{font-size:12px;padding:12px 18px}.bi img{width:120px;height:190px;margin-left:-30px}.bi img:nth-child(2){height:230px}}
 </style>
 </head>
 <body>
@@ -132,8 +143,8 @@ body{padding-bottom:104px}
 <main id="top" class="wrap">
 <div class="bn">
   <div class="bn-t" id="bnt">
-    <div class="bs"><div><h1>Arabian and French perfumes, delivered to your door.</h1><p>Rayhaan, Rasasi, Lattafa, French Avenue and more.</p><a class="btn" href="#shop">Shop now</a></div><div class="bi" data-ix="0,5,11"></div></div>
-    <div class="bs"><div><h3>Delivery across Bangladesh</h3><p>Inside Dhaka ৳ 70, 1–2 days. Outside Dhaka ৳ 130, 2–3 days.</p><a class="btn" href="https://wa.me/8801998369480?text=Hi%2C%20I%20want%20to%20order%20a%20perfume" target="_blank" rel="noopener">Order on WhatsApp</a></div><div class="bi" data-ix="2,8,12"></div></div>
+    <div class="bs"><div class="bt-x"><h1>Khilafah Origins</h1><p class="sub">Rich oud, deep amber, timeless scents.</p><p class="brs">Rasasi · Rayhaan · Lattafa · French Avenue</p><a class="bt" href="#shop">Explore collection</a></div><div class="bi" data-ix="11,1,4"></div></div>
+    <div class="bs"><div class="bt-x"><h3>Our Brands</h3><p class="sub">Rasasi, Rayhaan, Lattafa and more, in 100 ml bottles.</p><p class="brs">Reef · Armaf · Arabiyat Prestige</p><a class="bt" href="#shop" id="bbrand">Shop by brand</a></div><div class="bi" data-ix="0,3,13"></div></div>
   </div>
   <div class="dots" id="dots"><i class="on"></i><i></i></div>
 </div>
@@ -289,6 +300,7 @@ $("q2").addEventListener("keydown",function(e){if(e.key==="Enter"){dclose();$("s
 $("rail").innerHTML=P.slice(0,8).map(function(p,k){return cardHtml(p,k)}).join("");
 [].forEach.call(document.querySelectorAll(".bi"),function(b){b.innerHTML=b.getAttribute("data-ix").split(",").map(function(i){return '<img src="'+P[+i].i+'" alt="'+full(P[+i])+'">'}).join("")});
 $("bnt").addEventListener("scroll",function(){var i=Math.round(this.scrollLeft/this.clientWidth);[].forEach.call($("dots").children,function(d,j){d.classList.toggle("on",j===i)})});
+var bb=$("bbrand");if(bb)bb.onclick=function(e){e.preventDefault();dopen();if($("dr-brands").hidden)$("dr-brand").click()};
 list();bag();refreshW();route();
 })();
 </script>
