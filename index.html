@@ -291,12 +291,12 @@ var c={},cur="All",cat="All",pk=-1,pq=1,ps="f";
 var $=function(i){return document.getElementById(i)};
 var fmt=function(x){return "৳ "+x.toLocaleString("en-US")};
 var full=function(p){return p.b+" "+p.n};
-/* CATEGORIES: every perfume is Intact (full bottle). Perfumes NOT listed in INTACT also have Decant sizes (5/10/15/30ml). */
+/* CATEGORIES: every perfume is Intact (full bottle). Perfumes NOT listed in INTACT also have Decant sizes (5/10/15ml). */
 var INTACT={"Odyssey Dubai Chocolat":1,"Oud Al Layl Midnight Edition":1,"Reef 33 Black":1,"Hawas Diva":1,"Hawas La Mer":1};
 P.forEach(function(p){p.dec=!(INTACT[p.n]||p.b==="RAYHAAN")});
 /* SIZES & PRICES. Full Bottle uses the product price "p". Other sizes = price per ml x ml x m (rounded to 10).
-   To set an exact price for one perfume, add s:{"5":350,"10":600,"15":850,"30":1500} to that product. */
-var SZ=[{id:"5",l:"5ml",ml:5,m:2.4},{id:"10",l:"10ml",ml:10,m:2},{id:"15",l:"15ml",ml:15,m:1.8},{id:"30",l:"30ml",ml:30,m:1.5},{id:"f",l:"Full Bottle",ml:100,m:1}];
+   To set an exact price for one perfume, add s:{"5":350,"10":600,"15":850} to that product. */
+var SZ=[{id:"5",l:"5ml",ml:5,m:2.4},{id:"10",l:"10ml",ml:10,m:2},{id:"15",l:"15ml",ml:15,m:1.8},{id:"f",l:"Full Bottle",ml:100,m:1}];
 function sz(id){return SZ.filter(function(z){return z.id===id})[0]}
 function price(k,id){var p=P[k];if(id==="f")return p.p;if(p.s&&p.s[id])return p.s[id];var z=sz(id);return Math.round(p.p/100*z.ml*z.m/10)*10}
 var brands=["All"];P.forEach(function(p){if(brands.indexOf(p.b)<0)brands.push(p.b)});
